@@ -1,0 +1,11 @@
+{
+  "name": "sih26236-root",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix 07_LANDING/web run dev",
+    "build": "npm --prefix 07_LANDING/web run build",
+    "start": "npm --prefix 07_LANDING/web run start",
+    "backend": "cd backend && ./.venv/bin/uvicorn main:app --reload --host 127.0.0.1 --port 8000"
+  }
+}

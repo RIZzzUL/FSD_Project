@@ -1,0 +1,12 @@
+{
+  "auth": {
+    "providers": {
+      "anonymous": true,
+      "emailPassword": true,
+      "googleSignIn": {
+        "oAuthBrandDisplayName": "PackagingAdvisor",
+        "supportEmail": "defectivedemeaner45@gmail.com"
+      }
+    }
+  }
+}

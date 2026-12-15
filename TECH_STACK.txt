@@ -1,0 +1,211 @@
+================================================================================
+SIH26236 (PackWise) — COMPLETE TECH STACK SPECIFICATION
+================================================================================
+
+1. EXECUTIVE ARCHITECTURE OVERVIEW
+--------------------------------------------------------------------------------
+Layer 5: Presentation
+  - Next.js 16.3.6 App Router, React 19.3.0, TypeScript 7.0.2
+  - Tailwind CSS v4.3.3, shadcn/ui, Motion v13, Lenis smooth scroll
+  - Multilingual support for 10 Indian languages via next-intl v4.14.7
+  - Firebase Auth v12 (Google, GitHub, Email/Password, Anonymous)
+
+Layer 4: Response Assembly
+  - Typed API boundaries with structured engineering rationale
+  - 6 distinct outcome/refusal states (R-01 OK to R-06 Contradictory Constraints)
+  - Zero LLM hallucination in the decision path
+
+Layers 2 & 3: Selection, MAP Solver & Requirement Engine
+  - Pure deterministic physics in Python 3.10+
+  - Inverted shelf-life equations for OTR and WVTR barrier calculations
+  - Coupled O2/CO2 non-linear mass balance for Modified Atmosphere Packaging (MAP)
+  - Arrhenius temperature transmission correction
+
+Layer 1: Data & Provenance
+  - Embedded relational SQLite database with strict foreign keys and CHECK constraints
+  - Audited property records with ASTM/ISO standard test methods and source tracking
+  - 15,828 Indian retail product baseline derived from Open Food Facts via DuckDB
+
+
+2. FRONTEND WEB APPLICATION (07_LANDING/web)
+--------------------------------------------------------------------------------
+Location: 07_LANDING/web/
+Configuration:
+  - 07_LANDING/web/package.json
+  - 07_LANDING/web/next.config.ts
+  - 07_LANDING/web/components.json
+  - 07_LANDING/web/tsconfig.json
+
+Core Web Framework:
+  - Next.js: v16.3.6 (React Server Components, dynamic [locale] routing, Turbopack)
+  - React: v19.3.0
+  - React DOM: v19.3.0
+  - TypeScript: v7.0.2 (strict mode enabled)
+
+Styling & Component System:
+  - Tailwind CSS: v4.3.3 (@tailwindcss/postcss v4.3.3)
+  - Component Architecture: shadcn/ui (New York style, RSC enabled, CSS variables)
+  - Remote Registry Integration: React Bits (@reactbits-starter, @reactbits-pro)
+  - Styling Utilities: clsx (v2.1.1), tailwind-merge (v3.7.0), class-variance-authority (v0.7.1)
+  - Theme Engine: Light/Dark theme switching with zero-FOUC pre-paint script (themeScript)
+
+Typography (Local WOFF2 via next/font/local):
+  - Primary UI Font: Google Sans (weights 400-700, normal & italic)
+  - Numeral / Monospace Font: JetBrains Mono (for units, formulas, numerical values)
+
+Animations, Canvas & Interactivity:
+  - Motion (formerly Framer Motion): v13.4.4 (wizard transitions, layout animations)
+  - Lenis: v1.3.26 (inertial momentum smooth scrolling)
+  - TSParticles: @tsparticles/engine, @tsparticles/react, @tsparticles/slim v4.4.0 (interactive background canvas)
+  - Embla Carousel: embla-carousel-react, embla-carousel-autoplay v8.6.0 (market baseline and card sliders)
+  - Iconography: lucide-react (v1.48.0), @tabler/icons-react (v3.48.0), @theme-toggles/react (v5.0.5)
+
+Internationalization (i18n):
+  - Library: next-intl v4.14.7
+  - Routing: DefineRouting middleware matching localized routes (/en/, /hi/, /bn/, etc.)
+  - 10 Indian Languages Supported:
+      * English (en) [Default]
+      * Hindi (hi)
+      * Bengali (bn)
+      * Telugu (te)
+      * Marathi (mr)
+      * Tamil (ta)
+      * Gujarati (gu)
+      * Kannada (kn)
+      * Malayalam (ml)
+      * Punjabi (pa)
+  - Translation Strategy: UI chrome and explanations are translated; engineering constants, ASTM/ISO codes,
+    scientific units (WVTR, OTR, cm3/m2/day), and refusal codes (R-01 to R-06) stay in standard technical form.
+
+Authentication & Cloud Identity:
+  - SDK: Firebase v12.19.0 (firebase/app, firebase/auth)
+  - Auth Providers Configured:
+      * Google OAuth (with account picker prompt)
+      * GitHub OAuth
+      * Email & Password registration and login
+      * Anonymous Guest Authentication (for instant evaluator access)
+  - Auth-Free Test Bench: /dashboard/lab (allows offline and test evaluation without Firebase credentials)
+
+API Proxy & Image Resolution:
+  - Route: app/api/image/route.ts
+  - Function: Resolves commodity and packaging photos via an offline JSON manifest (image-manifest.json)
+    with live Wikipedia REST search fallback, strict Wikimedia CDN host whitelisting, width snapping,
+    and fallback to dynamic SVG layer stacks (material-stack.tsx) or typography tiles.
+
+
+3. BACKEND COMPUTATIONAL ENGINE (backend/)
+--------------------------------------------------------------------------------
+Location: backend/
+Configuration:
+  - backend/requirements.txt
+  - backend/main.py
+  - backend/physics.py
+  - backend/db/schema.py
+
+Runtime & Framework:
+  - Python: 3.10+
+  - Web Framework: FastAPI v0.115.0
+  - ASGI Server: Uvicorn v0.30.6 (standard extras)
+  - Data Validation: Pydantic v2.8.2+ (<3) (strict BaseModel and Field typing)
+  - Database Toolkit: SQLModel v0.0.21 & Alembic v1.13.2
+
+Physics & Mathematical Engine (backend/physics.py):
+  - Deterministic Python math and decimal modules (using ROUND_HALF_UP rounding rules)
+  - ASTM / ISO Standard Compliance:
+      * ASTM D3985: Oxygen Transmission Rate (OTR)
+      * ASTM F1249 / E96: Water Vapor Transmission Rate (WVTR)
+      * ASTM D1434 / ISO 15105: Carbon Dioxide Transmission Rate (CTR)
+  - Formulations:
+      * Oxygen-limited shelf life:
+          OTR_req = (m * c_O2_lim) / (A * t * y_O2)
+      * Moisture-limited shelf life:
+          WVTR_req = (m * (m_crit - m_init)) / (A * t * (RH_ext - a_w))
+      * Safe storage microbial threshold:
+          Water activity fallback to a_w = 0.60 (Gichau et al., 2020)
+      * MAP (Modified Atmosphere Packaging) Solver:
+          Non-linear coupled O2 and CO2 balance, respiration rate integration (RQ),
+          equilibrium target prediction, and micro-perforation sizing (A_perf)
+      * Arrhenius Temperature Correction:
+          GTR(T) = GTR(T0) * exp((-Ea / R) * (1/T - 1/T0))
+
+Refusal Contract (backend/main.py & 02_ENGINEERING/ERROR_AND_REFUSAL_SPEC.md):
+  - The API returns HTTP 200 with structured status and refusal payload when constraints cannot be satisfied:
+      * R-01 OK: Valid recommendation generated with complete mathematical rationale
+      * R-02 MISSING_PRODUCT_PARAMETER: Unknown critical moisture or O2 tolerance
+      * R-03 MISSING_RESPIRATION_DATA: Respiration parameters absent for produce
+      * R-04 NO_CANDIDATE_MEETS_REQUIREMENT: All candidates fail one or more hard constraints
+      * R-05 INSUFFICIENT_PROPERTY_DATA: Material properties missing at specified conditions
+      * R-06 CONTRADICTORY_CONSTRAINTS: Mutually exclusive requirements supplied
+
+
+4. DATABASE & PROVENANCE LAYER (backend/db/ & backend/seed/)
+--------------------------------------------------------------------------------
+Location: backend/db/ and backend/sih26236.db
+Design Document: 02_ENGINEERING/DATA_MODEL.md
+
+Relational Database: SQLite 3
+Tables:
+  - source:
+      Stores literature citations, document locators, evidence quality grades (A, B, C, D),
+      retrieval timestamps, and SHA256 checksums of archived source papers.
+  - materials:
+      Stores packaging structures (BOPP, PET/Alu Foil, LDPE, Metallized Films, Bio-PLA, etc.),
+      barrier spans (OTR min-max, WVTR min-max), thickness (microns), fat resistance (good/poor),
+      sustainability tags, confidence grade (validated/indicative), and estimated INR cost/m2.
+  - material & material_property:
+      Granular test measurements containing specific test conditions (temperature, relative humidity),
+      test methods (ASTM/ISO), and foreign keys referencing source.
+  - commodity & commodity_property:
+      Storage baselines, respiration rates, critical moisture limits, and water activity curves.
+
+
+5. DATA ACQUISITION & MARKET INTELLIGENCE (scripts/)
+--------------------------------------------------------------------------------
+Location: scripts/
+
+DuckDB + Parquet Pipeline:
+  - Script: scripts/market-extract.sql
+  - Engine: DuckDB with httpfs extension
+  - Dataset: Open Food Facts product database (7.31 GiB Parquet mirror on Hugging Face)
+  - Processing: Filters the Indian national slice (countries_tags containing 'en:india'),
+    pivots macronutrients, and extracts real-world packaging structures.
+
+Indian Retail Baseline (scripts/fetch-market.mjs):
+  - Stratifies 15,828 Indian consumer SKUs into categories (biscuits, namkeen, dairy, grains, fresh produce).
+  - Produces:
+      * 07_LANDING/web/public/data/market/india-products.json
+      * 07_LANDING/web/public/data/market/baseline.json
+      * 07_LANDING/web/public/data/market/market-catalogue.json
+      * 07_LANDING/web/public/data/market/search-index.json
+  - Compliance: Open Database License (ODbL 1.0) and CC-BY-SA attribution tracking.
+
+MediaWiki Image Enrichment (scripts/resolve-images.mjs & scripts/fetch-images.sh):
+  - Batch resolves commodity and material photography from MediaWiki REST API (50 titles/req, rate-limited at 1 req/s).
+  - Generates:
+      * 07_LANDING/web/public/data/image-manifest.json
+      * 07_LANDING/web/public/data/IMAGE-CREDITS.md
+
+
+6. QUALITY ASSURANCE & VALIDATION (03_QUALITY/ & backend/)
+--------------------------------------------------------------------------------
+Testing Framework: pytest
+Test Suites:
+  - backend/test_physics.py
+  - backend/test_recommend.py
+Validation Plan (03_QUALITY/VALIDATION_PLAN.md):
+  - 9 exact arithmetic reproduction targets proving formulas match published peer-reviewed papers
+    (P06 AMETEK MOCON, Mangaraj et al. 2014, Gichau et al. 2020) without physical measurement drift.
+
+
+7. MONOREPO ORCHESTRATION & DEV SCRIPTS
+--------------------------------------------------------------------------------
+Root Controller: package.json
+  - npm run dev:     Runs Next.js web application (http://localhost:3000)
+  - npm run backend: Runs FastAPI with Uvicorn on reload mode (http://127.0.0.1:8000)
+  - npm run build:   Compiles production Next.js application with TypeScript checks
+  - npm run start:   Runs production Next.js server
+
+Environment Configuration:
+  - Node.js: v20+ / ES Modules (.mjs)
+  - Python: v3.10+ Virtual Environment (backend/.venv)
+================================================================================

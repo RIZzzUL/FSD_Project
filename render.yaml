@@ -1,0 +1,29 @@
+# render.yaml — the calculation engine as a Render Blueprint.
+#
+# Creating the service from Render's dashboard with the same values behaves
+# identically; this file exists so the service can be rebuilt from the repo
+# without anyone having to remember the settings months later.
+#
+#   docs: https://render.com/docs/blueprint-spec
+#
+# Note the free plan's one real cost, handled in DEPLOY.md: Render spins a free
+# web service down after 15 minutes without inbound traffic and then takes
+# 30-50 s to answer the next request.
+
+services:
+  - type: web
+    name: sih26236-engine
+    runtime: docker
+    plan: free
+    region: singapore
+    # Render resolves the fields below relative to rootDir (its monorepo rule),
+    # which is why the paths look one level shallower than this file does.
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeploy: true
+    # A push that only touches the web app should not restart the engine.
+    buildFilter:
+      paths:
+        - backend/**

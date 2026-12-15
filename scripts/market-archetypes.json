@@ -1,0 +1,236 @@
+{
+  "_note": [
+    "market-archetypes.json — the bridge between a retail SKU and the engine.",
+    "",
+    "The engine needs moisture, critical moisture, fat, respiration. Open Food",
+    "Facts has label nutrition only — no water activity, no respiration, no",
+    "critical moisture. So each product is mapped to an ARCHETYPE: a class of",
+    "foods (biscuit, milk, juice...) with disclosed default values taken from",
+    "the same literature the engine already cites. The label fat, when the",
+    "product has one, overrides the archetype's fat, because that number IS on",
+    "the actual pack.",
+    "",
+    "Every number here is a starting point the UI labels as a default, never a",
+    "measurement. 'match' is substring-tested against the product's category",
+    "and pack-material tags; first match wins, so order matters — most specific",
+    "first.",
+    "",
+    "moisturePct / fatPct: typical %wb for the class (IFCT 2017 values where a",
+    "row exists in the seeded catalogue; otherwise a literature median).",
+    "criticalMoisturePct: the aw 0.6 threshold the engine uses for dry foods.",
+    "respires: fresh produce only."
+  ],
+  "archetypes": [
+    {
+      "id": "biscuit",
+      "match": ["biscuit", "cookie", "wafer", "cracker", "sweet-snack"],
+      "moisturePct": 3.0,
+      "fatPct": 14.7,
+      "criticalMoisturePct": 5.0,
+      "respires": false,
+      "storageTempC": 25,
+      "source": "archetype: baked dry snack · IFCT-class moisture ~3% · critical moisture 5% at aw 0.60 (R03_Gichau_2020)"
+    },
+    {
+      "id": "bread",
+      "match": ["bread", "bun", "pav", "pastr", "croissant"],
+      "moisturePct": 32.0,
+      "fatPct": 3.5,
+      "criticalMoisturePct": null,
+      "respires": false,
+      "storageTempC": 20,
+      "source": "archetype: baked moist · IFCT-class moisture ~32%"
+    },
+    {
+      "id": "cake",
+      "match": ["cake", "pastry", "muffin"],
+      "moisturePct": 24.0,
+      "fatPct": 9.0,
+      "criticalMoisturePct": null,
+      "respires": false,
+      "storageTempC": 20,
+      "source": "archetype: baked moist · IFCT-class moisture ~24%"
+    },
+    {
+      "id": "crisp",
+      "match": ["chips", "crisp", "namkeen", "mixture", "bhujia", "sev", "papad", "fryum", "snack"],
+      "moisturePct": 2.5,
+      "fatPct": 33.0,
+      "criticalMoisturePct": 5.0,
+      "respires": false,
+      "storageTempC": 25,
+      "source": "archetype: fried savory snack · IFCT-class moisture ~2.5% · fat-dominant"
+    },
+    {
+      "id": "chocolate",
+      "match": ["chocolate", "cocoa", "confection", "candy", "toffee", "lollipop", "gum"],
+      "moisturePct": 1.5,
+      "fatPct": 30.0,
+      "criticalMoisturePct": 4.0,
+      "respires": false,
+      "storageTempC": 18,
+      "source": "archetype: sugar-fat confection · moisture ~1.5%"
+    },
+    {
+      "id": "cereal",
+      "match": ["cereal", "muesli", "granola", "oats", "flakes", "corn-flakes"],
+      "moisturePct": 4.0,
+      "fatPct": 6.0,
+      "criticalMoisturePct": 6.0,
+      "respires": false,
+      "storageTempC": 25,
+      "source": "archetype: breakfast cereal · moisture ~4%"
+    },
+    {
+      "id": "nut",
+      "match": ["nut", "almond", "cashew", "pistachio", "walnut", "raisin", "date", "dried-fruit", "dry-fruit", "sultana"],
+      "moisturePct": 5.0,
+      "fatPct": 45.0,
+      "criticalMoisturePct": 6.0,
+      "respires": false,
+      "storageTempC": 15,
+      "source": "archetype: dry fruit/nut · fat-dominant · oxidation-limited"
+    },
+    {
+      "id": "milk-pouch",
+      "match": ["milk", "dahi", "curd", "lassi", "buttermilk", "chaas"],
+      "moisturePct": 87.0,
+      "fatPct": 3.5,
+      "criticalMoisturePct": null,
+      "respires": false,
+      "storageTempC": 5,
+      "source": "archetype: liquid dairy · chilled"
+    },
+    {
+      "id": "cheese",
+      "match": ["cheese", "paneer", "butter", "ghee", "khoya", "mawa"],
+      "moisturePct": 40.0,
+      "fatPct": 25.0,
+      "criticalMoisturePct": null,
+      "respires": false,
+      "storageTempC": 5,
+      "source": "archetype: concentrated dairy · chilled · fat-dominant"
+    },
+    {
+      "id": "frozen",
+      "match": ["ice-cream", "ice-cream", "frozen", "kulfi"],
+      "moisturePct": 61.0,
+      "fatPct": 11.0,
+      "criticalMoisturePct": null,
+      "respires": false,
+      "storageTempC": -18,
+      "source": "archetype: frozen dessert · held at −18 °C"
+    },
+    {
+      "id": "powder-supplement",
+      "match": ["protein", "supplement", "whey", "mass-gainer", "creatine"],
+      "moisturePct": 5.0,
+      "fatPct": 8.0,
+      "criticalMoisturePct": 7.0,
+      "respires": false,
+      "storageTempC": 20,
+      "source": "archetype: protein/supplement powder · moisture ~5% · caking limited"
+    },
+    {
+      "id": "juice",
+      "match": ["juice", "nectar", "drink", "beverage", "sherbet", "squash"],
+      "moisturePct": 88.0,
+      "fatPct": 0.2,
+      "criticalMoisturePct": null,
+      "respires": false,
+      "storageTempC": 8,
+      "source": "archetype: liquid beverage"
+    },
+    {
+      "id": "water",
+      "match": ["water"],
+      "moisturePct": 100.0,
+      "fatPct": 0.0,
+      "criticalMoisturePct": null,
+      "respires": false,
+      "storageTempC": 25,
+      "source": "archetype: packaged water"
+    },
+    {
+      "id": "tea-coffee",
+      "match": ["tea", "coffee", "chai"],
+      "moisturePct": 5.0,
+      "fatPct": 2.0,
+      "criticalMoisturePct": 6.0,
+      "respires": false,
+      "storageTempC": 20,
+      "source": "archetype: dry infusion · aroma-loss limited"
+    },
+    {
+      "id": "spice",
+      "match": ["spice", "masala", "turmeric", "chilli-powder", "coriander-powder", "cardamom", "pepper"],
+      "moisturePct": 8.0,
+      "fatPct": 8.0,
+      "criticalMoisturePct": 10.0,
+      "respires": false,
+      "storageTempC": 20,
+      "source": "archetype: whole/ground spice · moisture ~8% · aroma-loss limited"
+    },
+    {
+      "id": "flour",
+      "match": ["flour", "atta", "maida", "besan", "sooji", "semolina", "grain", "rice", "wheat", "millet", "pulse", "dal", "lentil", "bean"],
+      "moisturePct": 10.0,
+      "fatPct": 2.5,
+      "criticalMoisturePct": 12.0,
+      "respires": false,
+      "storageTempC": 25,
+      "source": "archetype: grain/legume · moisture ~10% · infestation and mould limited"
+    },
+    {
+      "id": "oil",
+      "match": ["oil", "ghee"],
+      "moisturePct": 0.2,
+      "fatPct": 99.5,
+      "criticalMoisturePct": null,
+      "respires": false,
+      "storageTempC": 25,
+      "source": "archetype: edible oil · oxidation-limited"
+    },
+    {
+      "id": "sauce",
+      "match": ["sauce", "ketchup", "pickle", "chutney", "preserve", "jam", "jelly", "honey"],
+      "moisturePct": 55.0,
+      "fatPct": 1.0,
+      "criticalMoisturePct": null,
+      "respires": false,
+      "storageTempC": 20,
+      "source": "archetype: wet condiment · water-activity preserved"
+    },
+    {
+      "id": "noodle",
+      "match": ["noodle", "pasta", "macaroni", "vermicelli", "instant"],
+      "moisturePct": 6.0,
+      "fatPct": 15.0,
+      "criticalMoisturePct": 8.0,
+      "respires": false,
+      "storageTempC": 25,
+      "source": "archetype: instant noodle · fried block · moisture ~6%"
+    },
+    {
+      "id": "rte-meal",
+      "match": ["ready-to-eat", "ready-to-cook", "retort", "mre", "meal"],
+      "moisturePct": 65.0,
+      "fatPct": 6.0,
+      "criticalMoisturePct": null,
+      "respires": false,
+      "storageTempC": 25,
+      "source": "archetype: retorted ready meal"
+    },
+    {
+      "id": "fresh-produce",
+      "match": ["fruit", "vegetable", "salad", "sprout"],
+      "moisturePct": 85.0,
+      "fatPct": 0.3,
+      "criticalMoisturePct": null,
+      "respires": true,
+      "respirationRate": 14.5,
+      "storageTempC": 10,
+      "source": "archetype: fresh produce · respiring · default respiration 14.5 cm3/(kg·h) ambient (P02_Mangaraj_2014 class)"
+    }
+  ]
+}
